@@ -6,6 +6,8 @@
 require("dotenv").config();
 // Importamos Express, la librería para crear el servidor
 const express = require("express");
+// Importamos cors: deja que la web de React (otro puerto) use la API
+const cors = require("cors");
 // Importamos la función que conecta con MongoDB (está en config/db.js)
 const connectDB = require("./config/db");
 // Importamos las rutas de productos, categorías y usuarios
@@ -16,6 +18,9 @@ const userRoutes = require("./routes/userRoutes");
 const errorHandler = require("./middleware/errorHandler");
 // Creamos el servidor
 const app = express();
+// CORS: el navegador solo deja que la web de React (http://localhost:5173)
+// lea las respuestas de la API si la API le da permiso. Va antes de las rutas
+app.use(cors({ origin: "http://localhost:5173" }));
 // Para que el servidor entienda el JSON que llega en el body (lo pone en req.body)
 app.use(express.json());
 

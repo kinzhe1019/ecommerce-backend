@@ -9,6 +9,7 @@ Este repositorio contiene el backend: una API REST con Express y MongoDB.
 - MongoDB + Mongoose
 - bcrypt (hash de contraseñas)
 - jsonwebtoken (tokens JWT para el login)
+- cors (deja que el frontend de React use la API)
 - Docker
 - Postman
 
@@ -25,6 +26,8 @@ Xinkai Zheng
 5. Copiar `.env.ejemploParaQueSepasComoHacer` a `.env` y poner tu usuario y contraseña de MongoDB y una clave larga en `JWT_SECRET`
 6. Arrancar en modo desarrollo: `npm run dev`
 7. La API funciona en `http://localhost:3000`
+
+El frontend (https://github.com/kinzhe1019/ecommerce-frontend) usa esta API desde `http://localhost:5173`. Es el único origen que deja pasar CORS (`app.use(cors(...))` en `src/index.js`).
 
 ## Endpoints
 
