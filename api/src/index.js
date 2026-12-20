@@ -14,6 +14,8 @@ const connectDB = require("./config/db");
 const productRoutes = require("./routes/productRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const userRoutes = require("./routes/userRoutes");
+// Rutas del carrito (sesion 12)
+const cartRoutes = require("./routes/cartRoutes");
 // Importamos el middleware global de errores
 const errorHandler = require("./middleware/errorHandler");
 // Creamos el servidor
@@ -35,6 +37,7 @@ app.get("/", (req, res) => res.send("API Ecommerce en marxa!"));
 app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/cart", cartRoutes);
 
 // El middleware de errores va SIEMPRE al final, después de todas las rutas
 app.use(errorHandler);

@@ -2,7 +2,7 @@
 const mongoose = require("mongoose");
 
 // Esquema (el "molde") del carrito.
-// De momento no tiene rutas ni controlador: se usará en próximas sesiones
+// Se usa desde la sesion 12: rutas /api/cart (cartRoutes, cartController y cartService)
 const cartSchema = new mongoose.Schema({
   // USER 1..1 CART: unique = cada usuario tiene un solo carrito
   user: {
